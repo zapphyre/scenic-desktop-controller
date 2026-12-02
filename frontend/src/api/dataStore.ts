@@ -1,13 +1,15 @@
 import { ref } from "vue";
 import apiClient from "@/api";
-import type { Gesture, Lang, Mode, NameId, Scene, Settings } from "@/model/gpadOs";
+import type { DeviceDescription, Gesture, Lang, Mode, NameId, Scene, Settings } from "@/model/gpadOs";
 
 // ========== STATE ==========
 
 const strokes = ref<string[]>([]);
 const winderActions = ref<string[]>([]);
 const scenesMap = ref<Record<string, Scene[]>>({});
-const triggers = ref([]);
+const triggers = ref<string[]>([]);
+const modifiers = ref<string[]>([]);
+const deviceDescriptions = ref<DeviceDescription[]>([]);
 const gestures = ref<Gesture[]>([]);
 const languages = ref<Lang[]>([]);
 const gesturesNameId = ref<NameId[]>([]);
@@ -53,6 +55,22 @@ const fetchTriggers = async () => {
         triggers.value = (await apiClient.get("scene/triggers")).data;
     } catch (error) {
         console.error("Failed to fetch triggers:", error);
+    }
+};
+
+const fetchModifiers = async () => {
+    try {
+        modifiers.value = (await apiClient.get("scene/modifiers")).data;
+    } catch (error) {
+        console.error("Failed to fetch modifiers:", error);
+    }
+};
+
+const fetchDeviceDescriptions = async () => {
+    try {
+        deviceDescriptions.value = (await apiClient.get("scene/devices/describe")).data;
+    } catch (error) {
+        console.error("Failed to fetch device descriptions:", error);
     }
 };
 
@@ -166,6 +184,20 @@ export const getTriggers = async () => {
         await fetchTriggers();
     }
     return triggers.value;
+};
+
+export const getModifiers = async () => {
+    if (!modifiers.value.length) {
+        await fetchModifiers();
+    }
+    return modifiers.value;
+};
+
+export const getDeviceDescriptions = async () => {
+    if (!deviceDescriptions.value.length) {
+        await fetchDeviceDescriptions();
+    }
+    return deviceDescriptions.value;
 };
 
 export const getGestures = async () => {

@@ -5,7 +5,7 @@ import javafx.application.Platform;
 import javafx.scene.layout.Pane;
 import javafx.scene.paint.Color;
 import lombok.Getter;
-import org.asmus.model.EButtonAxisMapping;
+import org.asmus.model.InputControl;
 import org.remote.desktop.model.dto.LanguageDto;
 import org.remote.desktop.ui.keyboard.LetterCircle;
 import org.remote.desktop.ui.model.EKeyboardInputButton;
@@ -101,6 +101,6 @@ public class VariableGroupingInputWidgetBase extends InputWidgetBase {
     }
 
     @Override
-    public void setActiveAndType(EKeyboardInputButton buttonActivated, Set<EButtonAxisMapping> modifiers) {
+    public void setActiveAndType(EKeyboardInputButton buttonActivated, Set<InputControl> modifiers) {
     }
 }

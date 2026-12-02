@@ -8,7 +8,7 @@ import javafx.scene.paint.Color;
 import lombok.Getter;
 import lombok.SneakyThrows;
 import lombok.extern.slf4j.Slf4j;
-import org.asmus.model.EButtonAxisMapping;
+import org.asmus.model.InputControl;
 import org.mapstruct.ap.internal.util.Strings;
 import org.remote.desktop.model.UiButtonBase;
 import org.remote.desktop.model.dto.LanguageDto;
@@ -200,10 +200,10 @@ public class CircleButtonsInputWidget extends VariableGroupingInputWidgetBase im
         fontSizeSetter.accept(42d);
     }
 
-    Set<EButtonAxisMapping> modifiers = Set.of();
+    Set<InputControl> modifiers = Set.of();
 
     @Override
-    public void setActiveAndType(EKeyboardInputButton buttonActivated, Set<EButtonAxisMapping> modifiers) {
+    public void setActiveAndType(EKeyboardInputButton buttonActivated, Set<InputControl> modifiers) {
         this.modifiers = modifiers;
 
         // long press (precision mode) was activated && another button then activation pressed

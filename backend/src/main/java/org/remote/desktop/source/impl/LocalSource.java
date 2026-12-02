@@ -3,7 +3,7 @@ package org.remote.desktop.source.impl;
 import lombok.EqualsAndHashCode;
 import lombok.experimental.SuperBuilder;
 import lombok.extern.slf4j.Slf4j;
-import org.asmus.service.JoyWorker;
+import org.asmus.service.InputWorker;
 import org.remote.desktop.db.dao.SettingsDao;
 import org.remote.desktop.model.ESourceEvent;
 import org.remote.desktop.provider.SceneProvider;
@@ -14,7 +14,7 @@ import org.remote.desktop.service.impl.SceneManager;
 @EqualsAndHashCode(callSuper = true, onlyExplicitlyIncluded = true)
 public class LocalSource extends BaseSource {
 
-    JoyWorker worker;
+    InputWorker worker;
 
     SettingsDao settingsDao;
     SceneManager xdoSceneService;

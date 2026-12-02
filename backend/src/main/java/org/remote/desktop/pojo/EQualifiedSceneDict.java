@@ -7,7 +7,6 @@ import org.remote.desktop.model.Behavioral;
 
 import java.util.function.Predicate;
 
-
 @Getter
 @RequiredArgsConstructor
 public enum EQualifiedSceneDict {

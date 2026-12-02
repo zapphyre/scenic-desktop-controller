@@ -2,7 +2,7 @@ package org.remote.desktop.source.impl;
 
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
-import org.asmus.service.JoyWorker;
+import org.asmus.service.InputWorker;
 import org.remote.desktop.component.GpadHostRepository;
 import org.remote.desktop.db.dao.SettingsDao;
 import org.remote.desktop.processor.ArrowsAdapter;
@@ -25,7 +25,7 @@ public class EventSourceFactory {
     private final ArrowsAdapter arrowsAdapter;
     private final DigitizedTriggerAdapter digitizedTriggerAdapter;
     private final RepeatingAxisAdapter axisAdapter;
-    private final JoyWorker worker;
+    private final InputWorker worker;
 
     private final SettingsDao settingsDao;
     private final SceneManager xdoSceneService;

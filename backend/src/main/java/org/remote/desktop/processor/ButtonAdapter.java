@@ -18,7 +18,7 @@ import java.util.concurrent.ScheduledExecutorService;
 import java.util.function.Consumer;
 import java.util.function.Predicate;
 
-import static org.remote.desktop.util.ETriggerFilter.triggerUpTo;
+import static org.remote.desktop.util.ETriggerFilter.triggerButtons;
 
 @Component
 public class ButtonAdapter extends ButtonProcessorBase {
@@ -39,7 +39,7 @@ public class ButtonAdapter extends ButtonProcessorBase {
 
     @Override
     protected Predicate<GamepadEvent> triggerFilter() {
-        return triggerUpTo(EButtonAxisMapping.OTHER);
+        return triggerButtons();
     }
 
     @Override

@@ -5,7 +5,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.SneakyThrows;
 import lombok.extern.slf4j.Slf4j;
 import org.asmus.model.SourceState;
-import org.asmus.service.JoyWorker;
+import org.asmus.service.InputWorker;
 import org.remote.desktop.db.dao.SettingsDao;
 import org.remote.desktop.model.ESourceEvent;
 import org.remote.desktop.model.SourceEvent;
@@ -13,6 +13,7 @@ import org.remote.desktop.source.ConnectableSource;
 import org.remote.desktop.source.impl.EventSourceFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
+import org.zapphyre.discovery.config.JmDnsHostManager;
 import org.zapphyre.discovery.intf.JmAutoRegistry;
 import org.zapphyre.discovery.intf.RegistryController;
 import org.zapphyre.discovery.model.JmDnsProperties;
@@ -31,10 +32,10 @@ public class GpadHostRepository implements JmAutoRegistry {
 
     private final SettingsDao settingsDao;
     private final EventSourceFactory eventSourceFactory;
-    private final JoyWorker joyWorker;
+    private final InputWorker joyWorker;
 
     private final JmDnsHostProperties hostProperties;
-    private final RegistryController registryController;
+    private final JmDnsHostManager discovery;
 
     private final Map<WebSourceDef, ConnectableSource> connectableSources = new HashMap<>();
     private final Sinks.Many<SourceEvent> sourceStateStream = Sinks.many().multicast().directBestEffort();
@@ -60,9 +61,9 @@ public class GpadHostRepository implements JmAutoRegistry {
         log.info("changing source state from {} to {}", connected.get(), state.isConnected());
 
         if (state.isConnected())
-            registryController.register(getJmDnsProperties());
+            discovery.registerProvider(getJmDnsProperties());
         else
-            registryController.delist(getJmDnsProperties());
+            discovery.registerProvider(getJmDnsProperties());
 
         connected.set(state.isConnected());
     }
@@ -70,6 +71,7 @@ public class GpadHostRepository implements JmAutoRegistry {
     public ConnectableSource getLocalSource() {
         return connectableSources.get(EventSourceFactory.getLocalDef());
     }
+
 
     public void toggleSourceConnection(WebSourceDef def) {
         ConnectableSource connectableSource = connectableSources.get(def);
@@ -100,6 +102,16 @@ public class GpadHostRepository implements JmAutoRegistry {
         sourceStateStream.tryEmitNext(new SourceEvent(webSourceDef, ESourceEvent.LOST));
     }
 
+    @Override
+    public String serviceGroupName() {
+        return "gevt";
+    }
+
+    @Override
+    public String serviceRegistryInitiatorName() {
+        return "zbook-gpad";
+    }
+
     public List<SourceEvent> getOverallSourceStates() {
         return connectableSources.entrySet().stream()
                 .map(q -> new SourceEvent(q.getKey(), q.getValue().isConnected() ?
@@ -117,7 +129,6 @@ public class GpadHostRepository implements JmAutoRegistry {
         return JmDnsProperties.builder()
                 .baseUrl(hostProperties.getMineIpAddress().getHostAddress())
                 .greetingMessage("hi")
-                .group("gevt")
                 .port(port)
                 .instanceName(settingsDao.getInstanceName())
                 .build();

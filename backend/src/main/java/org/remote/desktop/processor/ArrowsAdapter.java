@@ -22,9 +22,7 @@ import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.function.Predicate;
 
-import static org.asmus.model.EButtonAxisMapping.LEFT_STICK_X;
-import static org.asmus.model.EButtonAxisMapping.UP;
-import static org.remote.desktop.util.ETriggerFilter.triggerBetween;
+import static org.remote.desktop.util.ETriggerFilter.triggerDpad;
 
 @Component
 public class ArrowsAdapter extends ButtonProcessorBase {
@@ -43,7 +41,7 @@ public class ArrowsAdapter extends ButtonProcessorBase {
 
     @Override
     protected Predicate<GamepadEvent> triggerFilter() {
-        return triggerBetween(UP, LEFT_STICK_X);
+        return triggerDpad();
     }
 
     @Override

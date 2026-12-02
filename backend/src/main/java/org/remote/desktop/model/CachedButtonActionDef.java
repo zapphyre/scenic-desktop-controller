@@ -13,7 +13,7 @@ public class CachedButtonActionDef {
     ELogicalTrigger logicalTrigger;
     ELogicalEventType logicalEventType;
 
-    Set<EButtonAxisMapping> modifiers = new HashSet<>();
+    Set<InputControl> modifiers = new HashSet<>();
     boolean longPress;
     EQualificationType qualified;
     EMultiplicity multiplicity;

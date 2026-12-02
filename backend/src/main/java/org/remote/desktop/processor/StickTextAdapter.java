@@ -5,7 +5,7 @@ import javafx.application.Platform;
 import javafx.stage.Stage;
 import lombok.RequiredArgsConstructor;
 import org.asmus.builder.AxisEventProcessorFactory;
-import org.asmus.service.JoyWorker;
+import org.asmus.service.InputWorker;
 import org.remote.desktop.mapper.ButtonPressMapper;
 import org.remote.desktop.text.translator.PolarCoordsSectionTranslator;
 import org.remote.desktop.text.translator.PolarSettings;
@@ -28,7 +28,7 @@ import static org.remote.desktop.text.translator.PolarSectionTranslatorFactory.c
 @RequiredArgsConstructor
 public class StickTextAdapter {
 
-    private final JoyWorker worker;
+    private final InputWorker worker;
     private final AxisEventProcessorFactory axisProcessors;
     protected final ButtonPressMapper buttonPressMapper;
 

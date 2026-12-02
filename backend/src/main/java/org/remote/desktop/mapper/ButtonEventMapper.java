@@ -1,6 +1,6 @@
 package org.remote.desktop.mapper;
 
-import org.asmus.model.EButtonAxisMapping;
+import org.asmus.model.InputControl;
 import org.mapstruct.*;
 import org.remote.desktop.db.entity.ButtonEvent;
 import org.remote.desktop.db.entity.Mode;
@@ -27,7 +27,11 @@ public interface ButtonEventMapper {
     @Named("mapVto")
     ButtonEventVto mapVto(ButtonEvent entity, @Context CycleAvoidingMappingContext ctx);
 
-    default EButtonAxisMapping map(String val) {
-        return EButtonAxisMapping.valueOf(val);
+    default InputControl map(String val) {
+        return InputControl.resolve(val);
+    }
+
+    default String map(InputControl control) {
+        return Optional.ofNullable(control).map(InputControl::getCode).orElse(null);
     }
 }

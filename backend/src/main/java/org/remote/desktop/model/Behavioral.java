@@ -1,7 +1,7 @@
 package org.remote.desktop.model;
 
-import org.asmus.model.EButtonAxisMapping;
 import org.asmus.model.EMultiplicity;
+import org.asmus.model.InputControl;
 
 import java.util.Optional;
 import java.util.Set;
@@ -23,7 +23,7 @@ public interface Behavioral {
         return !hasClickMultiplicity() && !hasModifiersAssigned();
     }
 
-    Set<EButtonAxisMapping> getModifiers();
+    Set<InputControl> getModifiers();
 
     EMultiplicity getMultiplicity();
 }

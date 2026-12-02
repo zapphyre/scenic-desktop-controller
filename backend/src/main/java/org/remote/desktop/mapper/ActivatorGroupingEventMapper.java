@@ -1,6 +1,6 @@
 package org.remote.desktop.mapper;
 
-import org.asmus.model.EButtonAxisMapping;
+import org.asmus.model.InputControl;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.remote.desktop.model.dto.EventDto;
@@ -59,19 +59,17 @@ public interface ActivatorGroupingEventMapper {
         };
     }
 
-    default Set<EButtonAxisMapping> mergeModifiers(Set<EButtonAxisMapping> modifiers, String activator) {
+    default Set<InputControl> mergeModifiers(Set<InputControl> modifiers, String activator) {
         return Optional.ofNullable(modifiers)
                 .map(HashSet::new).orElseGet(HashSet::new).stream()
                 .collect(Collectors.collectingAndThen(Collectors.toSet(), addActivator(activator)));
     }
 
-    default Function<Set<EButtonAxisMapping>, Set<EButtonAxisMapping>> addActivator(String activator) {
+    default Function<Set<InputControl>, Set<InputControl>> addActivator(String activator) {
         return set -> {
-            try {
-                set.add(EButtonAxisMapping.valueOf(activator));
-            } catch (IllegalArgumentException e) {
-                System.err.println("Invalid EButtonAxisMapping value: " + activator);
-            }
+            Optional.ofNullable(activator)
+                    .map(InputControl::resolve)
+                    .ifPresent(set::add);
             return set;
         };
     }

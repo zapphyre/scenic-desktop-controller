@@ -33,7 +33,13 @@ export interface XdoAction {
     keyEvt: string | undefined;
     keyStrokes: string[];
     eventFk: number | undefined;
-    activator: EButtonAxisMapping | undefined;
+    activator: string | undefined;
+}
+
+export interface DeviceDescription {
+    deviceName: string;
+    devicePath: string | null;
+    controlCodes: Record<string, string>;
 }
 
 export interface GestureEventVto {

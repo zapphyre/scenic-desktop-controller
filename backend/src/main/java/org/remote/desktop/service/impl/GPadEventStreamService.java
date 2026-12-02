@@ -4,6 +4,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.asmus.model.EQualificationType;
 import org.asmus.model.GamepadDevice;
+import org.asmus.model.InputControl;
 import org.remote.desktop.db.dao.SceneDao;
 import org.remote.desktop.mapper.ActivatorGroupingEventMapper;
 import org.remote.desktop.mapper.ButtonPressMapper;
@@ -138,7 +139,7 @@ public class GPadEventStreamService {
 
     Predicate<ButtonEventDto> modifiersEqualAsClickTrigger(ButtonActionDef click) {
         return q -> q.getModifiers().stream()
-                .map(Enum::name)
+                .map(InputControl::getCode)
                 .anyMatch(equalsTrigger(click));
     }
 

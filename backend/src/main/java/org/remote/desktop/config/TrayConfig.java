@@ -20,7 +20,8 @@ public class TrayConfig {
     private final ModeService modeService;
 
     @Bean
-    public LinuxTray createLinuxTray() throws AWTException {
+    public
+    LinuxTray createLinuxTray() throws AWTException {
         LinuxTray linuxTray = new LinuxTray();
 
         Platform.runLater(() -> linuxTray.setupSystemTray(modeSelector, modeService.getAllGamepads(), stateService::nullifyForced));

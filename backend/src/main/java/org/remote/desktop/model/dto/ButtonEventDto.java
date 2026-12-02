@@ -4,8 +4,8 @@ import com.fasterxml.jackson.annotation.JsonIdentityInfo;
 import com.fasterxml.jackson.annotation.ObjectIdGenerators;
 import lombok.*;
 import lombok.extern.jackson.Jacksonized;
-import org.asmus.model.EButtonAxisMapping;
 import org.asmus.model.EMultiplicity;
+import org.asmus.model.InputControl;
 import org.remote.desktop.model.Behavioral;
 
 import java.util.Set;
@@ -33,7 +33,7 @@ public class ButtonEventDto implements Behavioral {
 
     @ToString.Include
     @EqualsAndHashCode.Include
-    Set<EButtonAxisMapping> modifiers;
+    Set<InputControl> modifiers;
 
     EventDto event;
 }

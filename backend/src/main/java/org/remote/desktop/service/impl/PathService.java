@@ -3,7 +3,7 @@ package org.remote.desktop.service.impl;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.asmus.model.PolarCoords;
-import org.asmus.service.JoyWorker;
+import org.asmus.service.InputWorker;
 import org.remote.desktop.db.dao.GestureDao;
 import org.remote.desktop.mapper.PolarCoordsMapper;
 import org.remote.desktop.model.dto.rest.EStick;
@@ -28,7 +28,7 @@ import static org.asmus.builder.AxisEventFactory.rightStickStream;
 @RequiredArgsConstructor
 public class PathService {
 
-    private final JoyWorker worker;
+    private final InputWorker worker;
     private final GestureDao gestureDao;
     private final PolarCoordsMapper polarCoordsMapper;
     private final Gesturizer gesturizer = Gesturizer.withDefaults();

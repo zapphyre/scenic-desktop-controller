@@ -1,6 +1,7 @@
 package org.remote.desktop.controller.impl;
 
 import lombok.RequiredArgsConstructor;
+import org.asmus.model.DeviceDescription;
 import org.remote.desktop.model.vto.SceneVto;
 import org.remote.desktop.service.impl.SceneService;
 import org.remote.desktop.service.impl.TriggerService;
@@ -41,6 +42,16 @@ public class SceneCtrl {
     @GetMapping("triggers")
     public List<String> getAllTriggers() {
         return triggerService.getAllLogicalTriggerNames();
+    }
+
+    @GetMapping("modifiers")
+    public List<String> getAllModifiers() {
+        return triggerService.getAllModifierNames();
+    }
+
+    @GetMapping("devices/describe")
+    public List<DeviceDescription> describeDevices() {
+        return triggerService.describeDevices();
     }
 
     @DeleteMapping("{sceneId}")

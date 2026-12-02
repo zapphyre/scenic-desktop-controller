@@ -4,7 +4,7 @@ import lombok.RequiredArgsConstructor;
 import org.asmus.model.AxisReading;
 import org.asmus.model.PolarCoords;
 import org.asmus.model.TimedValue;
-import org.asmus.service.JoyWorker;
+import org.asmus.service.InputWorker;
 import org.remote.desktop.component.GpadHostRepository;
 import org.remote.desktop.source.ConnectableSource;
 import org.remote.desktop.source.impl.LocalSource;
@@ -25,7 +25,7 @@ import static org.asmus.builder.AxisEventFactory.rightStickStream;
 public class RawSourceCtrl {
 
     public static final String RAW_EVT_BASE = "polarCoords";
-    private final JoyWorker worker;
+    private final InputWorker worker;
     private final GpadHostRepository repository;
 
     @GetMapping("button")

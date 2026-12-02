@@ -3,15 +3,16 @@ import Select from 'primevue/select';
 import Button from 'primevue/button';
 import InputText from 'primevue/inputtext';
 import MultiSelect from 'primevue/multiselect';
-import {actionValues, buttonValues, EKeyEvt, Mode, XdoAction} from "@/model/gpadOs";
+import {actionValues, EKeyEvt, Mode, XdoAction} from "@/model/gpadOs";
 import {onMounted, ref, watch} from "vue";
-import {getStrokes, getVerbs, useStrokesStore} from "@/api/dataStore";
+import {getModifiers, getStrokes, getVerbs, useStrokesStore} from "@/api/dataStore";
 import apiClient from '@/api';
 
 const filteredStrokes = ref<string[]>();
 const strokes = ref<string[]>([]);
 const filtered = ref<string>();
 const verbs = ref<string[]>([]);
+const modifiers = ref<string[]>([]);
 
 const props = defineProps<{
   xdoAction: XdoAction;
@@ -73,6 +74,7 @@ const evtTypeChanged = async (e: any) => {
 onMounted(async () => {
   // filteredStrokes.value = props.strokes;
   strokes.value = [...props.xdoAction.keyStrokes]; // Sync initial strokes
+  modifiers.value = await getModifiers();
   filterChange();
   // console.log("Initial strokes:", strokes.value);
 
@@ -95,7 +97,7 @@ onMounted(async () => {
   <div class="flex justify-content-center align-items-center gap-1">
     <Select
         v-model="props.xdoAction.activator"
-        :options="buttonValues"
+        :options="modifiers"
         placeholder="Activator"
         class="w-5"
         :disabled="disabled"

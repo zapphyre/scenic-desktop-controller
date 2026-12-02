@@ -1,8 +1,8 @@
 package org.remote.desktop.mapper;
 
-import org.asmus.model.EButtonAxisMapping;
 import org.asmus.model.GamepadDevice;
 import org.asmus.model.GamepadEvent;
+import org.asmus.model.InputControl;
 import org.mapstruct.*;
 import org.remote.desktop.model.*;
 import org.remote.desktop.model.dto.ButtonEventDto;
@@ -28,11 +28,11 @@ public interface ButtonPressMapper {
 
     @Mapping(target = "buttonEvent", source = "source.buttonEvent")
 //    @Mapping(target = "buttonEvent.modifiers", source = "modifiers")
-    EventDto concatModifiers(EventDto source, Set<EButtonAxisMapping> modifiers);
+    EventDto concatModifiers(EventDto source, Set<InputControl> modifiers);
 
     default EventDto concatModifiers(EventDto source,
-                             Set<EButtonAxisMapping> modifiers, String newModifier) {
-        Set<EButtonAxisMapping> mods = Stream.of(modifiers, Set.of(EButtonAxisMapping.valueOf(newModifier)))
+                             Set<InputControl> modifiers, String newModifier) {
+        Set<InputControl> mods = Stream.of(modifiers, Set.of(InputControl.resolve(newModifier)))
                 .flatMap(Collection::stream)
                 .collect(Collectors.toSet());
 
@@ -54,13 +54,13 @@ public interface ButtonPressMapper {
         return def;
     }
 
-    // logical trigger is EButtonAxisMapping.mapping__ELogicalEventType
+    // logical trigger is InputControl.mapping__ELogicalEventType or InputControl.code
     @Named("logicalTriggerName")
     default String logicalTriggerName(GamepadEvent gamepadEvent) {
         return Optional.ofNullable(gamepadEvent.getLogicalEventType())
                 .map(Enum::name)
                 .map(ExpandedLogicalNaming.withPrefix(gamepadEvent.getType().getMapping()))
-                .orElseGet(() -> gamepadEvent.getType().name());
+                .orElseGet(() -> gamepadEvent.getType().getCode());
     }
 
     @Mapping(target = "qualified", ignore = true)

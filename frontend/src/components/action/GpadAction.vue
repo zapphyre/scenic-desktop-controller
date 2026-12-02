@@ -6,7 +6,6 @@ import Button from 'primevue/button';
 import {ref, watch} from 'vue';
 import {
   ButtonEventVto,
-  buttonValues,
   EKeyEvt,
   EventVto,
   GestureEventVto,
@@ -18,12 +17,13 @@ import {
 import XdoActionUi from "@/components/action/XdoActionUi.vue";
 import _ from "lodash";
 import apiClient from "@/api";
-import {getGesturesNameIdList, getSceneNameIdList, getTriggers} from "@/api/dataStore";
+import {getGesturesNameIdList, getModifiers, getSceneNameIdList, getTriggers} from "@/api/dataStore";
 
 // Reactive state
 const gestures = ref<NameId[]>([]);
 const forcedAvailableRef = ref<NameId[]>();
 const triggers = ref<string[]>([]);
+const modifiers = ref<string[]>([]);
 
 // Local event ref, defaults to { id: -1, parentFk: selectedSceneId } if props.event is undefined
 const localEvent = ref<EventVto>({
@@ -73,6 +73,7 @@ watch(() => props.selectedSceneId, (newSceneId) => {
 watch(() => props.mode.adapterMode, async (adapterMode) => {
   gestures.value = await getGesturesNameIdList();
   triggers.value = await getTriggers();
+  modifiers.value = await getModifiers();
   if (adapterMode) {
     forcedAvailableRef.value = (await getSceneNameIdList(adapterMode)).filter(q => q.id !== props.selectedSceneId);
   } else {
@@ -224,7 +225,7 @@ const removeEvent = async () => {
                 />
                 <MultiSelect
                     v-model="localEvent.buttonEvent.modifiers"
-                    :options="buttonValues"
+                    :options="modifiers"
                     placeholder="Modifiers"
                     class="w-4 input-item"
                     @change="change"

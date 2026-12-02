@@ -23,7 +23,7 @@ public class ButtonActionDef implements Repeatable {
     // both modifiers and longPress has to be excluded from equality, b/c filtering of leftover qualified events need NOT
     // to account for them; it only needs to account about button's identity itself
     @Builder.Default
-    Set<EButtonAxisMapping> modifiers = new HashSet<>();
+    Set<InputControl> modifiers = new HashSet<>();
     boolean longPress;
 
     @EqualsAndHashCode.Include

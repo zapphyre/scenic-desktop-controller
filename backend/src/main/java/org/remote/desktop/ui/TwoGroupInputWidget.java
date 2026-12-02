@@ -1,6 +1,6 @@
 package org.remote.desktop.ui;
 
-import org.asmus.model.EButtonAxisMapping;
+import org.asmus.model.InputControl;
 import org.remote.desktop.ui.model.EKeyboardInputButton;
 
 import java.util.List;
@@ -10,7 +10,7 @@ public interface TwoGroupInputWidget {
 
     void toggleVisual(EKeyboardInputButton index);
     int setGroupActive(int index);
-    void setActiveAndType(EKeyboardInputButton buttonActivated, Set<EButtonAxisMapping> modifiers);
+    void setActiveAndType(EKeyboardInputButton buttonActivated, Set<InputControl> modifiers);
 
     void setWordsAvailable(List<String> wordsAvailable);
     void addWordToSentence();

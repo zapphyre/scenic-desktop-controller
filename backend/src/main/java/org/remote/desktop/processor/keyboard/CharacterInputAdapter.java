@@ -24,9 +24,13 @@ import java.util.concurrent.ScheduledExecutorService;
 import java.util.function.Function;
 import java.util.function.Predicate;
 
+import static org.asmus.model.EButtonAxisMapping.A;
+import static org.asmus.model.EButtonAxisMapping.B;
+import static org.asmus.model.EButtonAxisMapping.X;
+import static org.asmus.model.EButtonAxisMapping.Y;
 import static org.asmus.model.EQualificationType.PUSH;
 import static org.asmus.model.EQualificationType.RELEASE;
-import static org.remote.desktop.util.ETriggerFilter.triggerUpTo;
+import static org.remote.desktop.util.ETriggerFilter.triggerIn;
 
 //@Component
 public class CharacterInputAdapter extends ButtonProcessorBase {
@@ -57,7 +61,7 @@ public class CharacterInputAdapter extends ButtonProcessorBase {
 
     @Override
     protected Predicate<GamepadEvent> triggerFilter() {
-        return triggerUpTo(EButtonAxisMapping.Y);
+        return triggerIn(A, B, X, Y);
     }
 
     @Override
