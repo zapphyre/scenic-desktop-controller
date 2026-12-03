@@ -4,6 +4,7 @@ import lombok.Value;
 import lombok.experimental.SuperBuilder;
 import lombok.extern.slf4j.Slf4j;
 import org.asmus.model.AxisReading;
+import org.asmus.model.RotaryStep;
 import org.asmus.model.TimedValue;
 import org.remote.desktop.component.GpadHostRepository;
 import org.remote.desktop.db.dao.SettingsDao;
@@ -35,6 +36,9 @@ public class WebSource extends BaseSource {
     ParameterizedTypeReference<AxisReading> AXIS_RAW_DATA = new ParameterizedTypeReference<>() {
     };
 
+    ParameterizedTypeReference<RotaryStep> ROTARY_RAW_DATA = new ParameterizedTypeReference<>() {
+    };
+
 
     @Override
     public ESourceEvent connect() {
@@ -44,6 +48,11 @@ public class WebSource extends BaseSource {
                 .accept(MediaType.TEXT_EVENT_STREAM)
                 .retrieve()
                 .bodyToFlux(BUTTON_RAW_DATA), buttonAdapter.getButtonConsumer());
+
+        connectAndRemember(spec.uri("raw-event/rotary")
+                .accept(MediaType.TEXT_EVENT_STREAM)
+                .retrieve()
+                .bodyToFlux(ROTARY_RAW_DATA), rotaryAdapter.getRotaryConsumer());
 
         connectAndRemember(spec.uri("raw-event/axis")
                 .accept(MediaType.TEXT_EVENT_STREAM)

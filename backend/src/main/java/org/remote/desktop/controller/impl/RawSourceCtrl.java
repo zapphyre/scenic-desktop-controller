@@ -3,6 +3,7 @@ package org.remote.desktop.controller.impl;
 import lombok.RequiredArgsConstructor;
 import org.asmus.model.AxisReading;
 import org.asmus.model.PolarCoords;
+import org.asmus.model.RotaryStep;
 import org.asmus.model.TimedValue;
 import org.asmus.service.InputWorker;
 import org.remote.desktop.component.GpadHostRepository;
@@ -40,6 +41,11 @@ public class RawSourceCtrl {
     @GetMapping("axis")
     public Flux<AxisReading> getGpadAxisStateStream() {
         return worker.getAxisStream().publish().autoConnect();
+    }
+
+    @GetMapping("rotary")
+    public Flux<RotaryStep> getGpadRotaryStateStream() {
+        return worker.getRotaryStream().publish().autoConnect();
     }
 
     @GetMapping("left-stick")

@@ -8,6 +8,7 @@ import org.remote.desktop.processor.ArrowsAdapter;
 import org.remote.desktop.processor.ButtonAdapter;
 import org.remote.desktop.processor.DigitizedTriggerAdapter;
 import org.remote.desktop.processor.RepeatingAxisAdapter;
+import org.remote.desktop.processor.RotaryAdapter;
 import org.remote.desktop.source.ConnectableSource;
 import org.zapphyre.discovery.model.WebSourceDef;
 import reactor.core.Disposable;
@@ -27,6 +28,7 @@ public abstract class BaseSource implements ConnectableSource {
 
     protected ButtonAdapter buttonAdapter;
     protected ArrowsAdapter arrowsAdapter;
+    protected RotaryAdapter rotaryAdapter;
     protected DigitizedTriggerAdapter digitizedTriggerAdapter;
     protected RepeatingAxisAdapter axisAdapter;
 

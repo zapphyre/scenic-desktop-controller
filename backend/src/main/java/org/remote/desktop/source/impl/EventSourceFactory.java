@@ -9,6 +9,7 @@ import org.remote.desktop.processor.ArrowsAdapter;
 import org.remote.desktop.processor.ButtonAdapter;
 import org.remote.desktop.processor.DigitizedTriggerAdapter;
 import org.remote.desktop.processor.RepeatingAxisAdapter;
+import org.remote.desktop.processor.RotaryAdapter;
 import org.remote.desktop.provider.SceneProvider;
 import org.remote.desktop.service.impl.SceneManager;
 import org.springframework.stereotype.Component;
@@ -23,6 +24,7 @@ public class EventSourceFactory {
 
     private final ButtonAdapter buttonAdapter;
     private final ArrowsAdapter arrowsAdapter;
+    private final RotaryAdapter rotaryAdapter;
     private final DigitizedTriggerAdapter digitizedTriggerAdapter;
     private final RepeatingAxisAdapter axisAdapter;
     private final InputWorker worker;
@@ -42,6 +44,7 @@ public class EventSourceFactory {
                 .worker(worker)
                 .buttonAdapter(buttonAdapter)
                 .arrowsAdapter(arrowsAdapter)
+                .rotaryAdapter(rotaryAdapter)
                 .digitizedTriggerAdapter(digitizedTriggerAdapter)
                 .axisAdapter(axisAdapter)
                 .definition(def)
@@ -64,6 +67,7 @@ public class EventSourceFactory {
                 .spec(getWebclient(def.getBaseUrl(), def.getPort()))
                 .buttonAdapter(buttonAdapter)
                 .arrowsAdapter(arrowsAdapter)
+                .rotaryAdapter(rotaryAdapter)
                 .digitizedTriggerAdapter(digitizedTriggerAdapter)
                 .axisAdapter(axisAdapter)
                 .settingsDao(settingsDao)

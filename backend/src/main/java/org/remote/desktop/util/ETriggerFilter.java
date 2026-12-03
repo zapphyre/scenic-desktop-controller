@@ -19,6 +19,10 @@ public class ETriggerFilter {
         return q -> q.getType().isDpad();
     }
 
+    public static Predicate<GamepadEvent> triggerRotary() {
+        return q -> q.getType().isRotary();
+    }
+
     public static Predicate<GamepadEvent> trigger(InputControl just) {
         return q -> Objects.equals(q.getType(), just);
     }

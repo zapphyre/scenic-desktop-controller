@@ -25,6 +25,7 @@ public class LocalSource extends BaseSource {
         log.info("connecting local source");
 
         connectAndRemember(worker.getButtonStream(), buttonAdapter.getButtonConsumer());
+        connectAndRemember(worker.getRotaryStream(), rotaryAdapter.getRotaryConsumer());
         connectAndRemember(worker.getAxisStream(), arrowsAdapter.getArrowConsumer());
 
         connectAndRemember(worker.getAxisStream(), digitizedTriggerAdapter.getLeftTriggerProcessor());
